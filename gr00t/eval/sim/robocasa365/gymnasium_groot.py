@@ -24,6 +24,7 @@ module registers a separate namespace while preserving the checkpoint schema.
 
 from __future__ import annotations
 
+import os
 import sys
 from typing import Any
 
@@ -58,7 +59,9 @@ ROBOCASA_PANDA_HIGH_RES_VIDEO_OBSERVATION_KEYS = [
 ]
 LANGUAGE_OBSERVATION_KEY = "annotation.human.task_description"
 ROBOCASA_PANDA_LANGUAGE_OBSERVATION_KEY = "annotation.human.action.task_description"
-CAMERA_RESOLUTION = 512
+# Render size before downscaling to FINAL_IMAGE_RESOLUTION. The RoboCasa365 v1.0 datasets were
+# rendered natively at 256; set ROBOCASA365_CAMERA_RESOLUTION=256 to match them at eval time.
+CAMERA_RESOLUTION = int(os.environ.get("ROBOCASA365_CAMERA_RESOLUTION", 512))
 FINAL_IMAGE_RESOLUTION = (256, 256)
 DEFAULT_SPLIT = "target"
 DEFAULT_OBJ_REGISTRIES = None

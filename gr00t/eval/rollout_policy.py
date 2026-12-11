@@ -17,6 +17,7 @@ from collections import defaultdict
 from contextlib import nullcontext
 from dataclasses import dataclass, field
 from functools import partial
+import os
 from pathlib import Path
 import sys
 import time
@@ -511,7 +512,12 @@ def create_gr00t_sim_policy(
     if policy_client_host and policy_client_port:
         from gr00t.policy.server_client import PolicyClient
 
-        policy = PolicyClient(host=policy_client_host, port=policy_client_port)
+        # raise GR00T_CLIENT_TIMEOUT_MS if policy requests time out (default 15 s)
+        policy = PolicyClient(
+            host=policy_client_host,
+            port=policy_client_port,
+            timeout_ms=int(os.environ.get("GR00T_CLIENT_TIMEOUT_MS", 15000)),
+        )
     else:
         gr00t_policy = Gr00tPolicy(
             embodiment_tag=embodiment_tag,
